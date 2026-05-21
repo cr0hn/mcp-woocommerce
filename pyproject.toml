@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-woocommerce"
+version = "0.1.0"
+description = "MCP server for WooCommerce store management — list, audit, update and delete products via Claude"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "cr0hn", email = "cr0hn@cr0hn.com" }]
+keywords = ["mcp", "woocommerce", "wordpress", "ecommerce", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+    "fastmcp>=2.0",
+    "httpx>=0.28",
+]
+
+[project.urls]
+Homepage   = "https://github.com/cr0hn/mcp-woocommerce"
+Repository = "https://github.com/cr0hn/mcp-woocommerce"
+Issues     = "https://github.com/cr0hn/mcp-woocommerce/issues"
+
+[project.scripts]
+mcp-woocommerce = "mcp_woocommerce.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_woocommerce"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=7.1.0",
+    "respx>=0.21",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths   = ["tests"]
+addopts     = "--cov=mcp_woocommerce --cov-report=term-missing --cov-fail-under=90 --ignore=tests/e2e"
+
+[tool.coverage.run]
+source = ["src/mcp_woocommerce"]
+omit   = ["*/tests/*", "*/__main__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
